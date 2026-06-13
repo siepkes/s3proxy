@@ -280,9 +280,21 @@ public final class Main {
         String encryptedBlobStore = properties.getProperty(
             S3ProxyConstants.PROPERTY_ENCRYPTED_BLOBSTORE);
         if ("true".equalsIgnoreCase(encryptedBlobStore)) {
-            System.err.println("Using encrypted storage backend");
-            blobStore = EncryptedBlobStore.newEncryptedBlobStore(blobStore,
-                properties);
+            String encryptedBlobStoreType = properties.getProperty(
+                S3ProxyConstants.PROPERTY_ENCRYPTED_BLOBSTORE_TYPE, "s3proxy");
+            if ("tink".equalsIgnoreCase(encryptedBlobStoreType)) {
+                System.err.println("Using Tink encrypted storage backend");
+                blobStore = TinkEncryptedBlobStore.newTinkEncryptedBlobStore(
+                    blobStore, properties);
+            } else if ("s3proxy".equalsIgnoreCase(encryptedBlobStoreType)) {
+                System.err.println("Using encrypted storage backend");
+                blobStore = EncryptedBlobStore.newEncryptedBlobStore(blobStore,
+                    properties);
+            } else {
+                throw new IllegalArgumentException("Invalid value for " +
+                    S3ProxyConstants.PROPERTY_ENCRYPTED_BLOBSTORE_TYPE + ": " +
+                    encryptedBlobStoreType + " (expected 's3proxy' or 'tink')");
+            }
         }
 
         var storageClass = properties.getProperty(

@@ -129,10 +129,38 @@ public final class S3ProxyConstants {
 
     public static final String PROPERTY_ENCRYPTED_BLOBSTORE =
             "s3proxy.encrypted-blobstore";
+    /**
+     * Selects the encryption implementation: "s3proxy" (the built-in
+     * AES/CFB scheme, the default) or "tink" (Google Tink streaming AEAD).
+     */
+    public static final String PROPERTY_ENCRYPTED_BLOBSTORE_TYPE =
+            "s3proxy.encrypted-blobstore-type";
     public static final String PROPERTY_ENCRYPTED_BLOBSTORE_PASSWORD =
             "s3proxy.encrypted-blobstore-password";
     public static final String PROPERTY_ENCRYPTED_BLOBSTORE_SALT =
             "s3proxy.encrypted-blobstore-salt";
+    /**
+     * Filesystem path to the Tink keyset used by the "tink" encryption type.
+     * The keyset must contain a streaming AEAD primary key.  When
+     * {@link #PROPERTY_ENCRYPTED_BLOBSTORE_TINK_KMS_KEY_URI} is unset the file
+     * is a cleartext JSON keyset; otherwise it is a KMS-encrypted JSON keyset.
+     */
+    public static final String PROPERTY_ENCRYPTED_BLOBSTORE_TINK_KEYSET =
+            "s3proxy.encrypted-blobstore-tink-keyset";
+    /**
+     * Optional KMS key URI (e.g., aws-kms://, gcp-kms://, hcvault://) used to
+     * envelope-decrypt the Tink keyset.  Requires the matching Tink KMS client
+     * to be registered on the classpath.
+     */
+    public static final String PROPERTY_ENCRYPTED_BLOBSTORE_TINK_KMS_KEY_URI =
+            "s3proxy.encrypted-blobstore-tink-kms-key-uri";
+    /**
+     * Optional path to a credentials file passed to the Tink KMS client when
+     * resolving {@link #PROPERTY_ENCRYPTED_BLOBSTORE_TINK_KMS_KEY_URI}.  When
+     * unset the KMS client's default credentials are used.
+     */
+    public static final String PROPERTY_ENCRYPTED_BLOBSTORE_TINK_KMS_CREDENTIALS =
+            "s3proxy.encrypted-blobstore-tink-kms-credentials";
 
     public static final String PROPERTY_USER_METADATA_REPLACER =
             "s3proxy.user-metadata-replacer-blobstore";

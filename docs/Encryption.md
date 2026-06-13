@@ -2,6 +2,23 @@ S3Proxy
 
 # Encryption 
 
+S3Proxy supports multiple, transparent blob encryption implementations. This implementation is based on Java primitives built-in the JDK. There is also an implementation based on the [Google Tink](TinkEncryption.md) library.
+
+## Configuration
+
+Select one with `s3proxy.encrypted-blobstore-type` (`s3proxy` is the default for
+backwards compatibility):
+
+```
+s3proxy.encrypted-blobstore=true
+s3proxy.encrypted-blobstore-type=s3proxy
+```
+
+Tink is recommended for new deployments because it uses well-audited
+authenticated encryption and integrates with key management services (KMS).
+The two formats are not interchangeable on existing data: pick one encryption
+type for a given backend and do not switch it once blobs have been written.
+
 ## Motivation 
 The motivation behind this implementation is to provide a fully transparent and secure encryption to the s3 client while having the ability to write into different clouds.
 
